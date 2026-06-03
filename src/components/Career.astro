@@ -1,0 +1,97 @@
+---
+import { ROLES, AWARDS } from '../data/content';
+---
+
+<section id="career" class="shell section">
+  <div class="section-head">
+    <span class="num">02</span>
+    <h2>Career</h2>
+  </div>
+
+  <ul class="timeline">
+    {
+      ROLES.map((r) => (
+        <li class="role">
+          <div class="role-left">
+            <span class="role-org">{r.org}</span>
+            <span class="role-title">{r.title}</span>
+            <span class="role-note">{r.note}</span>
+          </div>
+          <span class="role-period">{r.period}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="awards"><span class="awards-label">Recognition</span>{AWARDS}</p>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .role {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.4rem 0.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .role {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2rem;
+    }
+  }
+  .role-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .role-org {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 480;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+  }
+  .role-title {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .role-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 54ch;
+    margin-top: 0.2rem;
+  }
+  .role-period {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--teal);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .awards {
+    margin-top: 2rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  .awards-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+</style>

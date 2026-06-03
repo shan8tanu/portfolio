@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Career from '../components/Career.astro';
+import Colophon from '../components/Colophon.astro';
+---
+
+<BaseLayout>
+  <Hero />
+  <main>
+    <hr class="shell rule" />
+    <Work />
+    <hr class="shell rule" />
+    <Career />
+    <hr class="shell rule" />
+    <Colophon />
+  </main>
+</BaseLayout>

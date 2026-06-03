@@ -1,0 +1,87 @@
+---
+// Combines the future "Writing" signpost and the footer / colophon into one
+// quiet closing block, finished with an MRZ-style line for the atlas motif.
+import { PROFILE } from '../data/content';
+const year = new Date().getFullYear();
+---
+
+<section id="next" class="shell section">
+  <div class="section-head">
+    <span class="num">03</span>
+    <h2>Soon</h2>
+  </div>
+  <p class="soon">
+    A place for <em>writing</em>, books and films I keep returning to. Not here
+    yet — but it’s coming. In the meantime, the best way to reach me is
+    <a class="link" href={`mailto:${PROFILE.email}`}>email</a>.
+  </p>
+</section>
+
+<footer class="shell foot">
+  <hr class="rule" />
+  <div class="foot-grid">
+    <nav class="foot-links" aria-label="Footer">
+      <a class="link" href={PROFILE.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href={PROFILE.resume} target="_blank" rel="noopener">Résumé</a>
+      <a class="link" href={`mailto:${PROFILE.email}`}>Email</a>
+    </nav>
+    <p class="foot-meta">© {year} {PROFILE.name} · {PROFILE.location}</p>
+  </div>
+  <p class="mrz" aria-hidden="true">
+    P&lt;IND&lt;&lt;BUILT&lt;WITH&lt;ASTRO&lt;&lt;TRAVEL&lt;DATA&lt;AUTOMATION&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+  </p>
+</footer>
+
+<style>
+  .section {
+    padding-block: clamp(3.5rem, 8vw, 5rem);
+  }
+  .soon {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+    line-height: 1.45;
+    max-width: 40ch;
+    color: var(--ink-soft);
+  }
+  .soon em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .foot {
+    padding-block: 2.5rem 3.5rem;
+  }
+  .foot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    margin-top: 1.6rem;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+  .foot-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .mrz {
+    margin-top: 2rem;
+    font-family: var(--mono);
+    font-size: clamp(0.5rem, 1.6vw, 0.7rem);
+    letter-spacing: 0.05em;
+    color: var(--line);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+  }
+</style>

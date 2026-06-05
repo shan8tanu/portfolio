@@ -1,10 +1,6 @@
 ---
-// Self-hosted fonts — imported here so they are bundled, not fetched from a CDN.
-// Fraunces (display) + Hanken Grotesk (body) variable fonts, IBM Plex Mono for labels.
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/hanken-grotesk';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import { PROFILE } from '../data/content';
 
@@ -14,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = `${PROFILE.name} — builder`,
-  description = PROFILE.tagline,
+  title = `${PROFILE.name}`,
+  description = `${PROFILE.name} — Senior PM at TravelPlus building tools across travel, data and automation.`,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -29,10 +25,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f5f1e8" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -40,6 +35,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {/* Set theme before first paint to avoid a flash of the wrong theme. */}
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <slot />

@@ -1,19 +1,254 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from '../assets/shantanu.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Work from '../components/Work.astro';
-import Career from '../components/Career.astro';
-import Colophon from '../components/Colophon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { PROFILE, ROLES, PROJECTS } from '../data/content';
 ---
 
 <BaseLayout>
-  <Hero />
-  <main>
-    <hr class="shell rule" />
-    <Work />
-    <hr class="shell rule" />
-    <Career />
-    <hr class="shell rule" />
-    <Colophon />
+  <main class="wrap">
+    <div class="col">
+      <header class="top">
+        <div class="id">
+          <Image
+            class="avatar"
+            src={avatar}
+            alt={`Portrait of ${PROFILE.name}`}
+            widths={[64, 128]}
+            sizes="56px"
+            format="webp"
+            quality={80}
+            loading="eager"
+          />
+          <div>
+            <h1>{PROFILE.name}</h1>
+            <p class="loc mono">{PROFILE.location}</p>
+          </div>
+        </div>
+        <ThemeToggle />
+      </header>
+
+      <p class="intro">{PROFILE.intro}</p>
+
+      <nav class="links" aria-label="Links">
+        <a href={PROFILE.github} target="_blank" rel="noopener">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <span aria-hidden="true">·</span>
+        <a href={PROFILE.resume} target="_blank" rel="noopener">Résumé</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${PROFILE.email}`}>Email</a>
+      </nav>
+
+      <section class="block" aria-labelledby="exp">
+        <h2 id="exp" class="label mono">Experience</h2>
+        <ul class="list">
+          {
+            ROLES.map((r) => (
+              <li class="exp-row">
+                <span class="exp-left">
+                  <span class="org">{r.org}</span>
+                  <span class="role">{r.title}</span>
+                </span>
+                <span class="period mono">{r.period}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="proj">
+        <h2 id="proj" class="label mono">Projects</h2>
+        <ul class="list">
+          {
+            PROJECTS.map((p) => (
+              <li class="proj-row">
+                <a class="proj-link" href={p.href} target="_blank" rel="noopener">
+                  <span class="proj-title">
+                    {p.title}
+                    {p.stamp && <span class="stamp mono">{p.stamp}</span>}
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="proj-blurb">{p.blurb}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
   </main>
 </BaseLayout>
+
+<style>
+  .wrap {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s8) var(--s5);
+  }
+  .col {
+    width: 100%;
+    max-width: var(--measure);
+  }
+
+  /* header */
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+  .id {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+  }
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .loc {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--faint);
+    margin-top: 2px;
+  }
+
+  /* intro */
+  .intro {
+    margin-top: var(--s5);
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+    max-width: 36rem;
+  }
+
+  /* links */
+  .links {
+    margin-top: var(--s4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+    font-size: 14px;
+  }
+  .links span {
+    color: var(--border);
+  }
+
+  /* sections */
+  .block {
+    margin-top: var(--s8);
+  }
+  .label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--border);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+  }
+
+  /* experience rows */
+  .exp-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s4);
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .org {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .role {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .period {
+    font-size: 13px;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* project rows */
+  .proj-row {
+    border-bottom: 1px solid var(--border);
+  }
+  .proj-link {
+    display: block;
+    padding: var(--s2);
+    margin-inline: calc(var(--s2) * -1);
+    border-radius: var(--radius);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .proj-link:hover {
+    background: var(--surface);
+    text-decoration: none;
+  }
+  .proj-title {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .arrow {
+    color: var(--accent);
+    transition: transform 0.15s ease;
+  }
+  .proj-link:hover .arrow {
+    transform: translateX(3px);
+  }
+  .proj-blurb {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .stamp {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  @media (max-width: 480px) {
+    .block {
+      margin-top: var(--s8);
+    }
+    .exp-row {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+</style>

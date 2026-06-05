@@ -1,11 +1,12 @@
 # shantanu-portfolio
 
-Personal site for Shantanu Jahagirdar — an "editorial atlas": warm paper,
-Fraunces display type, a quiet drifting constellation, and travel-document
-detailing (coordinates, MRZ lines, a single visa-stamp accent).
+Personal site for Shantanu Jahagirdar — minimal, single-screen, content-first.
+System sans-serif, a single green accent, flat surfaces, and a light/dark
+toggle. Design tokens adapted from stefanzweifel.dev.
 
-Built with [Astro](https://astro.build) — static output, near-zero JS,
-self-hosted fonts. No tracking, no external runtime calls.
+Built with [Astro](https://astro.build) — static output, near-zero JS
+(just the theme toggle), JetBrains Mono for small labels. No tracking, no
+external runtime calls.
 
 ## Develop
 
@@ -28,14 +29,14 @@ projects, career, links. Edit there and the components update automatically.
 
 - Photo: `src/assets/shantanu.jpg` (optimized at build via `astro:assets`)
 - Résumé: `public/resume.pdf` (served at `/resume.pdf`)
-- Colors / fonts / motion: `src/styles/global.css`
-- The constellation: `src/components/StarMap.astro`
+- Colors / type / spacing tokens & dark theme: `src/styles/global.css`
+- Theme toggle: `src/components/ThemeToggle.astro`
 
 ## Adding "Writing / books / films" later
 
 The structure is ready for it. Create `src/content/` collections (Astro content
-collections support Markdown/MDX), add a `src/pages/writing/` route, and link it
-from `src/components/Colophon.astro` (currently a "Soon" placeholder).
+collections support Markdown/MDX), add a `src/pages/writing/` route, and add a
+link in `src/pages/index.astro`.
 
 ## Deploy
 

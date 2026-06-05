@@ -60,22 +60,25 @@ import { PROFILE, ROLES, PROJECTS } from '../data/content';
 
       <section class="block" aria-labelledby="proj">
         <h2 id="proj" class="label mono">Projects</h2>
-        <ul class="list">
+        <div class="grid">
           {
             PROJECTS.map((p) => (
-              <li class="proj-row">
-                <a class="proj-link" href={p.href} target="_blank" rel="noopener">
-                  <span class="proj-title">
-                    {p.title}
+              <a class="card" href={p.href} target="_blank" rel="noopener">
+                <span class="banner" style={`--from:${p.from};--to:${p.to}`}>
+                  <span class="banner-name">{p.title}</span>
+                </span>
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="lang mono">{p.lang}</span>
                     {p.stamp && <span class="stamp mono">{p.stamp}</span>}
-                    <span class="arrow" aria-hidden="true">→</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
                   </span>
-                  <span class="proj-blurb">{p.blurb}</span>
-                </a>
-              </li>
+                  <span class="card-blurb">{p.blurb}</span>
+                </span>
+              </a>
             ))
           }
-        </ul>
+        </div>
       </section>
     </div>
   </main>
@@ -195,41 +198,72 @@ import { PROFILE, ROLES, PROJECTS } from '../data/content';
     white-space: nowrap;
   }
 
-  /* project rows */
-  .proj-row {
-    border-bottom: 1px solid var(--border);
+  /* project card grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s4);
+    margin-top: var(--s4);
   }
-  .proj-link {
-    display: block;
-    padding: var(--s2);
-    margin-inline: calc(var(--s2) * -1);
-    border-radius: var(--radius);
+  .card {
+    display: flex;
+    flex-direction: column;
     color: inherit;
     text-decoration: none;
-    transition: background-color 0.15s ease;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .proj-link:hover {
-    background: var(--surface);
+  .card:hover {
     text-decoration: none;
+    transform: translateY(-3px);
+    border-color: var(--faint);
+    box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.35);
   }
-  .proj-title {
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 78px;
+    padding: var(--s3);
+    text-align: center;
+    background: linear-gradient(135deg, var(--from), var(--to));
+  }
+  .banner-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    padding: var(--s3) var(--s4) var(--s4);
+  }
+  .card-head {
     display: flex;
     align-items: center;
     gap: var(--s2);
-    font-weight: 600;
-    color: var(--text);
+  }
+  .lang {
+    font-size: 11px;
+    color: var(--faint);
   }
   .arrow {
+    margin-left: auto;
     color: var(--accent);
     transition: transform 0.15s ease;
   }
-  .proj-link:hover .arrow {
-    transform: translateX(3px);
+  .card:hover .arrow {
+    transform: translate(2px, -2px);
   }
-  .proj-blurb {
-    display: block;
-    margin-top: 2px;
-    font-size: 14px;
+  .card-blurb {
+    font-size: 13.5px;
+    line-height: 20px;
     color: var(--muted);
   }
   .stamp {
@@ -242,6 +276,11 @@ import { PROFILE, ROLES, PROJECTS } from '../data/content';
     padding: 1px 5px;
   }
 
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
   @media (max-width: 480px) {
     .block {
       margin-top: var(--s8);
@@ -249,6 +288,9 @@ import { PROFILE, ROLES, PROJECTS } from '../data/content';
     .exp-row {
       flex-direction: column;
       gap: 2px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

@@ -30,7 +30,7 @@
   --s16: 64px;
 
   --radius: 8px;
-  --measure: 38rem;
+  --measure: 48rem;
 
   /* semantic roles — light */
   --bg: var(--white);
@@ -91,4 +91,36 @@ a:hover {
 
 .mono {
   font-family: var(--mono);
+}
+
+/* thin multicolour glow bar pinned to the very top (à la stefanzweifel.dev) */
+.rainbow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 50;
+  pointer-events: none;
+  --grad: linear-gradient(
+    90deg,
+    #f43f5e 0%,
+    #f59e0b 18%,
+    #facc15 34%,
+    #22c55e 52%,
+    #06b6d4 68%,
+    #6366f1 84%,
+    #a855f7 100%
+  );
+  background: var(--grad);
+}
+/* blurred copy behind, for the soft glow */
+.rainbow::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0 auto 0;
+  height: 10px;
+  background: var(--grad);
+  filter: blur(7px);
+  opacity: 0.7;
 }

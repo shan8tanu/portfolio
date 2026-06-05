@@ -5,6 +5,10 @@ export interface Project {
   title: string;
   blurb: string;
   href: string;
+  lang: string; // short stack label, e.g. "Python"
+  // Two-stop gradient for the card banner.
+  from: string;
+  to: string;
   stamp?: string; // e.g. "Private"
 }
 
@@ -47,23 +51,59 @@ export const ROLES: Role[] = [
 export const PROJECTS: Project[] = [
   {
     title: 'Dossily',
-    blurb: 'On-device visa-prep Android app — zero-knowledge, nothing leaves the phone.',
+    lang: 'Android · Kotlin',
+    blurb: 'On-device visa-prep Android app — validation, AI photo checks and checklists. Zero-knowledge: nothing leaves the phone.',
     href: 'https://github.com/shan8tanu',
+    from: '#12b54a',
+    to: '#0e9f6e',
     stamp: 'Private',
   },
   {
     title: 'Atlas Wiki',
-    blurb: 'Source-backed visa information for Indian passport holders.',
+    lang: 'Python',
+    blurb: 'Source-backed visa information for Indian passport holders — the data backbone behind Dossily.',
     href: 'https://github.com/shan8tanu/atlas-wiki',
+    from: '#4f46e5',
+    to: '#6366f1',
   },
   {
     title: 'Autoform',
-    blurb: 'Chrome extension that fills Google Forms from a profile using GPT.',
+    lang: 'JavaScript',
+    blurb: 'Chrome extension that fills Google Forms from a customisable profile using GPT — tedious forms, one click.',
     href: 'https://github.com/shan8tanu/autoform',
+    from: '#f59e0b',
+    to: '#f97316',
   },
   {
     title: 'PDF → Markdown',
-    blurb: 'Turns digital PDFs into clean Markdown optimised for language models.',
+    lang: 'Python',
+    blurb: 'Turns digital PDFs into clean, structured Markdown optimised for language models. Runs locally.',
     href: 'https://github.com/shan8tanu/pdf-to-md',
+    from: '#ef4444',
+    to: '#f43f5e',
+  },
+  {
+    title: 'Finance Dashboard',
+    lang: 'TypeScript',
+    blurb: 'Self-hosted tool that parses PDF bank statements, auto-categorises transactions and visualises them in a dark UI.',
+    href: 'https://github.com/shan8tanu/personal-finance-dashboard',
+    from: '#0d9488',
+    to: '#14b8a6',
+  },
+  {
+    title: 'QuickAsk',
+    lang: 'Python',
+    blurb: 'Select text anywhere, hit a hotkey, and get AI transformations inline — no browser, powered by OpenAI/Anthropic.',
+    href: 'https://github.com/shan8tanu/QuickAsk',
+    from: '#7c3aed',
+    to: '#a855f7',
+  },
+  {
+    title: 'Daily Glance',
+    lang: 'TypeScript',
+    blurb: 'An AI habit tracker you update by natural language — it just asks “what changed?” instead of re-entering everything.',
+    href: 'https://github.com/shan8tanu/daily-glance',
+    from: '#0ea5e9',
+    to: '#38bdf8',
   },
 ];
